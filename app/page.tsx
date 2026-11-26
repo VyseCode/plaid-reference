@@ -1,69 +1,145 @@
-import Image from "next/image";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getSession } from "@/lib/auth";
+import {
+  AccountsIcon,
+  BudgetsIcon,
+  InsightsIcon,
+  LogoMark,
+  ShieldIcon,
+  SyncIcon,
+} from "@/components/Icons";
 
-export default function Home() {
+const features = [
+  {
+    icon: AccountsIcon,
+    title: "Link institutions",
+    text: "Connect checking, savings, credit and investment accounts from a simulated catalog of 24 institutions.",
+  },
+  {
+    icon: SyncIcon,
+    title: "Sync activity",
+    text: "Generate dated merchant transactions with pending and posted states. Repeat syncs are idempotent.",
+  },
+  {
+    icon: BudgetsIcon,
+    title: "Budget by category",
+    text: "Set monthly limits, watch progress against posted spend, and get flagged when a category runs over.",
+  },
+  {
+    icon: InsightsIcon,
+    title: "Read the signals",
+    text: "Category breakdowns, six-month trends, top merchants and detected recurring charges — all local.",
+  },
+];
+
+export default async function Home() {
+  const session = await getSession();
+  if (session) redirect("/dashboard");
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main className="flex flex-1 flex-col">
+      <header className="border-b border-[#dce3dc] bg-[#ffffffcc]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0c3c33] text-white">
+              <LogoMark className="h-5 w-5" />
+            </span>
+            <span className="text-lg font-semibold tracking-tight">Ledgerline</span>
+          </div>
+          <nav className="flex items-center gap-2" aria-label="Primary">
+            <Link href="/login" className="btn btn-ghost">
+              Sign in
+            </Link>
+            <Link href="/register" className="btn btn-primary">
+              Get started
+            </Link>
+          </nav>
+        </div>
+      </header>
+
+      <section className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-5 py-20 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#cfe1d5] bg-[#eef6ef] px-3 py-1 text-xs font-semibold text-[#0b6b5b]">
+            <ShieldIcon className="h-4 w-4" />
+            Reference implementation · simulated bank boundary
+          </p>
+          <h1 className="max-w-xl text-5xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
+            Your money, without the guesswork.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="muted mt-6 max-w-lg text-lg leading-8">
+            Ledgerline brings linked accounts, transaction history, budgets and
+            spending insight into one calm workspace. Everything is generated
+            locally — no real bank, no real credentials.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href="/register" className="btn btn-primary px-5 py-3">
+              Create a free account
+            </Link>
+            <Link href="/login" className="btn btn-ghost px-5 py-3">
+              Use the demo account
+            </Link>
+          </div>
+          <p className="muted mt-5 text-xs">
+            Demo: <span className="num">alex@example.com</span> / password123
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="card overflow-hidden shadow-[0_18px_50px_-30px_rgba(20,32,28,0.45)]">
+          <div className="flex items-center justify-between border-b border-[#dce3dc] px-5 py-4">
+            <div>
+              <p className="muted text-xs font-semibold uppercase tracking-wider">
+                This month
+              </p>
+              <p className="num mt-1 text-2xl font-semibold">$2,418.60 spent</p>
+            </div>
+            <span className="pill border-[#cfe1d5] bg-[#eef6ef] text-[#0b6b5b]">
+              4 of 6 budgets on track
+            </span>
+          </div>
+          <div className="space-y-4 p-5">
+            {[
+              ["Groceries", 78, "#3f7d63"],
+              ["Dining", 104, "#c2703a"],
+              ["Transport", 46, "#3d6d8e"],
+              ["Shopping", 63, "#8a5a83"],
+            ].map(([label, percent, color]) => (
+              <div key={String(label)}>
+                <div className="mb-1.5 flex justify-between text-sm">
+                  <span className="font-medium">{label}</span>
+                  <span className="num muted">{percent}%</span>
+                </div>
+                <div className="h-2 overflow-hidden rounded-full bg-[#edf1ec]">
+                  <div
+                    className="h-full rounded-full"
+                    style={{
+                      width: `${Math.min(100, Number(percent))}%`,
+                      background: String(color),
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="border-t border-[#dce3dc] bg-[#f8faf7] px-5 py-3 text-xs muted">
+            Illustrative preview — sign in for live local data.
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="border-t border-[#dce3dc] bg-white">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 sm:grid-cols-2 lg:grid-cols-4">
+          {features.map((feature) => (
+            <div key={feature.title}>
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#eef6ef] text-[#0b6b5b]">
+                <feature.icon className="h-5 w-5" />
+              </span>
+              <h2 className="mt-4 font-semibold">{feature.title}</h2>
+              <p className="muted mt-2 text-sm leading-6">{feature.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }
